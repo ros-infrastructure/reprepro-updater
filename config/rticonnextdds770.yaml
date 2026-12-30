@@ -1,0 +1,29 @@
+name: rticonnextdds770
+method: https://packages.rti.com/deb/official
+suites: [noble, resolute]
+component: main
+architectures: [amd64, arm64]
+verify_release: 876866AAF5BE5C81
+filter_formula: "\
+(((Package (% =rti-connext-dds-7.7.0-common) |\
+Package (% =rti-connext-dds-7.7.0-env) |\
+Package (% =rti-connext-dds-7.7.0-env-amd64) |\
+Package (% =rti-connext-dds-7.7.0-env-arm64) |\
+Package (% =rti-connext-dds-7.7.0-jre) |\
+Package (% =rti-connext-dds-7.7.0-lib) |\
+Package (% =rti-connext-dds-7.7.0-lib-amd64) |\
+Package (% =rti-connext-dds-7.7.0-lib-arm64) |\
+Package (% =rti-connext-dds-7.7.0-lib-dbg) |\
+Package (% =rti-connext-dds-7.7.0-lib-dbg-amd64) |\
+Package (% =rti-connext-dds-7.7.0-lib-dbg-arm64) |\
+Package (% =rti-connext-dds-7.7.0-lib-dev) |\
+Package (% =rti-connext-dds-7.7.0-lib-dev-amd64) |\
+Package (% =rti-connext-dds-7.7.0-lib-dev-arm64) |\
+Package (% =rti-connext-dds-7.7.0-lib-host) |\
+Package (% =rti-connext-dds-7.7.0-rtiddsgen) |\
+Package (% =rti-connext-dds-7.7.0-tools-cli) |\
+Package (% =rti-connext-dds-7.7.0-workspace)),\
+$Version (% 7.7.0.0-1-1bookworm)) |\
+((Package (% =rti-connext-dds-7.7.0-ros)),\
+$Version (% 7.7.0.0-gar1-1resolute)))\
+"
