@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 TEST_CONFIG_DIR = Path(__file__).parent.absolute() / 'test'
 
@@ -152,6 +153,32 @@ class TestUpdaterManager(unittest.TestCase):
         with self.assertRaises(SystemExit):
             self.manager.run()
         self.__assert_no_mirrors()
+
+
+class TestUpdaterManagerSources(unittest.TestCase):
+    def test_source_check_skipped_without_source_arch(self):
+        config_path = TEST_CONFIG_DIR / 'example_no_source_arch.yaml'
+        with mock.patch.object(aptly_importer, 'Aptly') as mock_aptly:
+            aptly = mock_aptly.return_value
+            aptly.exists.return_value = False
+            aptly.run.return_value = True
+            manager = aptly_importer.UpdaterManager(
+                config_path, only_mirror_creation=True)
+            self.assertTrue(manager.run())
+            aptly.exists_all_source_packages.assert_not_called()
+
+    def test_source_check_run_with_source_arch(self):
+        config_path = TEST_CONFIG_DIR / 'example_no_source_package.yaml'
+        with mock.patch.object(aptly_importer, 'Aptly') as mock_aptly:
+            aptly = mock_aptly.return_value
+            aptly.exists.return_value = False
+            aptly.run.return_value = True
+            aptly.exists_all_source_packages.return_value = False
+            manager = aptly_importer.UpdaterManager(
+                config_path, only_mirror_creation=True)
+            with self.assertRaises(SystemExit):
+                manager.run()
+            aptly.exists_all_source_packages.assert_called_once()
 
 
 class TestReprepro2AptlyFilter(unittest.TestCase):

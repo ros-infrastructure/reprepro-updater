@@ -316,13 +316,17 @@ class UpdaterManager():
         for dist in self.config.suites:
             # 1. Create aptly mirrors from yaml configuration file
             self.__create_aptly_mirror(dist)
-            # 2. Be sure mirror has all source packages
-            self.__log(f'Check all source packages exist')
-            if not self.aptly.exists_all_source_packages(Aptly.ArtifactType.MIRROR,
-                                                         self.__get_mirror_name(dist)):
-                self.__remove_all_generated_mirrors()
-                self.__error(f'{self.__get_mirror_name(dist)} does not have a source package. Removing generated mirrors')
-            self.__log_ok('All source packages exist in the mirror')
+            if self.config.with_sources:
+                # 2. Be sure mirror has all source packages
+                self.__log('Check all source packages exist')
+                if not self.aptly.exists_all_source_packages(
+                        Aptly.ArtifactType.MIRROR,
+                        self.__get_mirror_name(dist)):
+                    self.__remove_all_generated_mirrors()
+                    self.__error(
+                        f'{self.__get_mirror_name(dist)} does not have a source '
+                        'package. Removing generated mirrors')
+                self.__log_ok('All source packages exist in the mirror')
             if self.only_mirror_creation:
                 continue
             # 2. Import from mirrors to local repositories
